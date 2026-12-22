@@ -7,6 +7,6 @@ self.addEventListener('fetch',function(e){
   var net=fetch(e.request).then(function(r){if(r.ok){var k=r.clone();caches.open(C).then(function(c){c.put('./',k)})}return r});
   e.respondWith(caches.match('./').then(function(old){
     if(!old)return net;
-    return Promise.race([net.catch(function(){return old}),new Promise(function(ok){setTimeout(function(){ok(old)},2500)})]);
+    return Promise.race([net.catch(function(){return old}),new Promise(function(ok){setTimeout(function(){ok(old)},1200)})]);
   }));
 });
