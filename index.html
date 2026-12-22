@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>EMS Attendance</title></head>
+<body><h2 id="s">جارٍ التحميل… | Loading…</h2>
+<script>
+var EMS_API='https://script.google.com/macros/s/AKfycbwiX_fZ6aHTqt9PXIgBhnvAbtg_UZTAZQ4PzWb_Tm-ZjsTgZtHcuX6JBhduHMjX266tPA/exec';
+fetch(EMS_API+'?app=1').then(function(r){return r.text()}).then(function(t){
+if(t.indexOf('id="app"')<0)throw 0;
+document.open();document.write(t.replace('<head>','<head><meta name="viewport" content="width=device-width,initial-scale=1">'));document.close();
+}).catch(function(){document.getElementById('s').innerHTML='تعذّر الاتصال | No connection <button onclick="location.reload()">إعادة | Retry</button>'});
+</script></body></html>
